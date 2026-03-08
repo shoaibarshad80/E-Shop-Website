@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-// 1. IMPORTING SOLID MATERIAL DESIGN ICONS
 import { MdPerson, MdMessage, MdFavorite, MdShoppingCart } from "react-icons/md";
 import { BsList } from "react-icons/bs";
 
@@ -27,8 +26,9 @@ const Header = () => {
       <header className="fixed-top bg-white shadow-sm start-0" style={{ width: '100%', zIndex: 1050 }}>
         
         {/* --- SECTION 1: MAIN TOP BAR --- */}
-        <div className="container-fluid border-bottom">
-          <div className="px-lg-4 py-2 py-lg-3 d-flex align-items-center justify-content-between gap-2 gap-lg-4">
+        <div className="border-bottom">
+          {/* Changed container-fluid to container for left/right margins! */}
+          <div className="container py-2 py-lg-3 d-flex align-items-center justify-content-between gap-2 gap-lg-4">
             
             {/* BRAND LOGO */}
             <a href="/" className="text-decoration-none d-flex align-items-center flex-shrink-0">
@@ -61,7 +61,7 @@ const Header = () => {
               <button className="btn btn-primary px-3 px-lg-4 fw-bold shadow-none" type="button">Search</button>
             </div>
 
-            {/* DESKTOP ICONS (Updated with solid icons & hover effect) */}
+            {/* DESKTOP ICONS */}
             <div className="d-none d-lg-flex gap-4 flex-shrink-0">
               <div className="text-center cursor-pointer icon-wrapper" style={{ minWidth: '50px' }}>
                 <MdPerson className="fs-4 icon-element" />
@@ -147,8 +147,9 @@ const Header = () => {
         </div>
 
         {/* --- SECTION 2: DESKTOP NAV & SETTINGS --- */}
-        <div className="container-fluid border-bottom bg-white d-none d-lg-block">
-          <div className="px-md-4 py-2 d-flex justify-content-between align-items-center">
+        <div className="bg-white d-none d-lg-block">
+          {/* Changed container-fluid to container here too! */}
+          <div className="container py-2 d-flex justify-content-between align-items-center">
             <nav className="d-flex gap-4 align-items-center">
               <a href="#" className="text-decoration-none text-dark fw-bold small d-flex align-items-center">
                 <BsList className="fs-5 me-2" />All category
@@ -183,42 +184,27 @@ const Header = () => {
           </div>
         </div>
 
-        {/* --- SECTION 3: BREADCRUMBS --- */}
-        <div className="container-fluid py-2 bg-light">
-          <div className="px-md-4">
-            <nav aria-label="breadcrumb" className="overflow-auto text-nowrap breadcrumb-nav">
-              <ol className="breadcrumb m-0" style={{ fontSize: '13px' }}>
-                <li className="breadcrumb-item"><a href="#" className="text-secondary text-decoration-none">Home</a></li>
-                <li className="breadcrumb-item"><a href="#" className="text-secondary text-decoration-none">Clothings</a></li>
-                <li className="breadcrumb-item active text-dark fw-medium">Summer clothing</li>
-              </ol>
-            </nav>
-          </div>
-        </div>
       </header>
 
       <style>{`
-        /* Dynamic spacer */
-        .header-spacer { height: 140px; }
-        @media (max-width: 991px) { .header-spacer { height: 110px; } }
+        .header-spacer { height: 115px; }
+        @media (max-width: 991px) { .header-spacer { height: 75px; } }
 
-        /* --- SMOOTH HOVER EFFECT FOR ICONS --- */
         .icon-wrapper .icon-element, 
         .icon-wrapper .text-element {
-          color: #8b96a5; /* Matching the muted gray from your screenshot */
+          color: #8b96a5;
           transition: all 0.25s ease-in-out;
         }
         
         .icon-wrapper:hover .icon-element {
-          color: #0d6efd; /* Changes to blue */
-          transform: translateY(-2px); /* Slight lift effect */
+          color: #0d6efd;
+          transform: translateY(-2px);
         }
         
         .icon-wrapper:hover .text-element {
           color: #0d6efd;
         }
 
-        /* Hover for nav links */
         .hover-blue { transition: color 0.2s; }
         .hover-blue:hover { color: #0d6efd !important; }
 
@@ -227,8 +213,6 @@ const Header = () => {
         .dropdown-item:hover { background-color: #f8f9fa; }
         .small-text { font-size: 11px; }
         .dropdown-submenu { position: relative; }
-        .breadcrumb-nav::-webkit-scrollbar { display: none; }
-        .breadcrumb-nav { scrollbar-width: none; }
         
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
         .fw-bold { font-family: 'Poppins', sans-serif !important; letter-spacing: 0.3px; }
