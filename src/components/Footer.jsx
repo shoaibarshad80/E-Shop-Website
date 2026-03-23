@@ -1,163 +1,219 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { MdEmail, MdKeyboardArrowUp } from 'react-icons/md';
 
 const Footer = () => {
+  const [email,      setEmail]      = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = () => {
+    if (email.trim()) { setSubscribed(true); setEmail(''); }
+  };
+
+  const footerLinks = {
+    'About':       ['About Us', 'Find store', 'Categories', 'Blogs'],
+    'Partnership': ['About Us', 'Find store', 'Categories', 'Blogs'],
+    'Information': ['Help Center', 'Money Refund', 'Shipping', 'Contact us'],
+    'For users':   ['Login', 'Register', 'Settings', 'My Orders'],
+  };
+
+  const socials = [FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube];
+
   return (
-    // mt-auto forces it to the bottom.
-    // m-0 and p-0 remove any hidden spacing. 
-    // width: '100%' forces it to take the entire screen width.
-    <footer className="mt-auto bg-white m-0 p-0" style={{ width: '100%', maxWidth: '100vw', overflowX: 'hidden' }}>
-      
-      {/* --- TOP SECTION: Newsletter --- */}
-      <div className="py-4 py-md-5 text-center bg-light w-100">
-        {/* container-fluid forces the inner content to stretch out */}
-        <div className="container-fluid px-4 px-md-5">
-          <h5 className="fw-bold text-dark mb-1">Subscribe on our newsletter</h5>
-          <p className="text-secondary mb-3 small">
-            Get daily news on upcoming offers from many suppliers all over the world
-          </p>
-          
-          <div className="d-flex justify-content-center">
-            <div className="input-group" style={{ maxWidth: '380px' }}>
-              <span className="input-group-text bg-white border-end-0 text-muted">
-                <i className="bi bi-envelope"></i>
-              </span>
-              <input 
-                type="email" 
-                className="form-control border-start-0 ps-0 shadow-none" 
-                placeholder="Email" 
-              />
-              <button className="btn btn-primary px-3 px-md-4 fw-medium shadow-none" type="button">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+    <footer style={{ background: '#ffffff', borderTop: '1px solid #e8eaed' }}>
 
-      {/* --- MIDDLE SECTION: Main Links --- */}
-      <div className="py-5 border-bottom w-100">
-        <div className="container-fluid px-4 px-md-5">
-          <div className="row gy-4 m-0">
-            
-            {/* Column 1: Brand & Social */}
-            <div className="col-12 col-lg-3 pe-lg-5 p-0">
-              <a href="/" className="text-decoration-none d-flex align-items-center mb-3">
-                <img 
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzTqf4PP114GWttWIg40iuC5fec3-4dA11w&s" 
-                  alt="Logo" 
-                  style={{ width: '40px' }} 
-                  className="me-2" 
-                />
-                <span className="fs-3 fw-bold text-primary">E-Shop</span>
-              </a>
-              <p className="text-secondary small mb-3">
-                Best information about the company goes here but now lorem ipsum is
+      {/* ── Newsletter strip ── */}
+      <div style={{ background: '#f5f7fa', borderBottom: '1px solid #e8eaed' }}>
+        <div className="footer-container">
+          {subscribed ? (
+            <div style={{ textAlign: 'center', padding: '32px 0' }}>
+              <span style={{ color: '#198754', fontWeight: 700, fontSize: '16px' }}>✓ Thank you for subscribing!</span>
+            </div>
+          ) : (
+            <div style={{ textAlign: 'center', padding: '36px 0' }}>
+              <h5 style={{ fontWeight: 700, fontSize: '17px', color: '#1c1c1e', margin: '0 0 6px' }}>
+                Subscribe on our newsletter
+              </h5>
+              <p style={{ fontSize: '13px', color: '#8b96a5', margin: '0 0 20px' }}>
+                Get daily news on upcoming offers from many suppliers all over the world
               </p>
-              <div className="d-flex gap-2">
-                <a href="#" className="btn btn-secondary rounded-circle d-flex align-items-center justify-content-center p-0" style={{ width: '32px', height: '32px' }}>
-                  <i className="bi bi-facebook small"></i>
-                </a>
-                <a href="#" className="btn btn-secondary rounded-circle d-flex align-items-center justify-content-center p-0" style={{ width: '32px', height: '32px' }}>
-                  <i className="bi bi-twitter small"></i>
-                </a>
-                <a href="#" className="btn btn-secondary rounded-circle d-flex align-items-center justify-content-center p-0" style={{ width: '32px', height: '32px' }}>
-                  <i className="bi bi-linkedin small"></i>
-                </a>
-                <a href="#" className="btn btn-secondary rounded-circle d-flex align-items-center justify-content-center p-0" style={{ width: '32px', height: '32px' }}>
-                  <i className="bi bi-instagram small"></i>
-                </a>
-                <a href="#" className="btn btn-secondary rounded-circle d-flex align-items-center justify-content-center p-0" style={{ width: '32px', height: '32px' }}>
-                  <i className="bi bi-youtube small"></i>
-                </a>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <div className="nl-group" style={{ maxWidth: '420px', width: '100%' }}>
+                  <span className="nl-icon"><MdEmail size={17} color="#bbb" /></span>
+                  <input
+                    type="email"
+                    className="nl-input"
+                    placeholder="Email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleSubscribe()}
+                  />
+                  <button className="nl-btn" onClick={handleSubscribe}>Subscribe</button>
+                </div>
               </div>
             </div>
-
-            {/* Column 2: About */}
-            <div className="col-6 col-sm-4 col-md-2 p-0 px-sm-2">
-              <h6 className="fw-bold text-dark mb-3">About</h6>
-              <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-                <li><a href="#" className="link-secondary text-decoration-none small">About Us</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Find store</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Categories</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Blogs</a></li>
-              </ul>
-            </div>
-
-            {/* Column 3: Partnership */}
-            <div className="col-6 col-sm-4 col-md-2 p-0 px-sm-2">
-              <h6 className="fw-bold text-dark mb-3">Partnership</h6>
-              <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-                <li><a href="#" className="link-secondary text-decoration-none small">About Us</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Find store</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Categories</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Blogs</a></li>
-              </ul>
-            </div>
-
-            {/* Column 4: Information */}
-            <div className="col-6 col-sm-4 col-md-2 p-0 px-sm-2">
-              <h6 className="fw-bold text-dark mb-3">Information</h6>
-              <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-                <li><a href="#" className="link-secondary text-decoration-none small">Help Center</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Money Refund</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Shipping</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Contact us</a></li>
-              </ul>
-            </div>
-
-            {/* Column 5: For users */}
-            <div className="col-6 col-sm-6 col-md-1 p-0 px-sm-2">
-              <h6 className="fw-bold text-dark mb-3 text-nowrap">For users</h6>
-              <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-                <li><a href="#" className="link-secondary text-decoration-none small">Login</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Register</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small">Settings</a></li>
-                <li><a href="#" className="link-secondary text-decoration-none small text-nowrap">My Orders</a></li>
-              </ul>
-            </div>
-
-            {/* Column 6: Get app */}
-            <div className="col-12 col-sm-6 col-md-2 p-0 px-sm-2">
-              <h6 className="fw-bold text-dark mb-3">Get app</h6>
-              <div className="d-flex flex-row flex-lg-column gap-2">
-                <a href="#">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" style={{ height: '38px' }} />
-                </a>
-                <a href="#">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style={{ height: '38px' }} />
-                </a>
-              </div>
-            </div>
-
-          </div>
+          )}
         </div>
       </div>
 
-      {/* --- BOTTOM SECTION: Copyright & Language --- */}
-      <div className="py-3 bg-light w-100">
-        <div className="container-fluid px-4 px-md-5 d-flex flex-column flex-md-row justify-content-between align-items-center">
-          <p className="mb-2 mb-md-0 text-secondary small">© 2023 E-Shop.</p>
-          
-          <div className="dropdown">
-            <button className="btn btn-link link-secondary text-decoration-none p-0 d-flex align-items-center shadow-none small" type="button" data-bs-toggle="dropdown">
-              <img src="https://flagcdn.com/w20/us.png" alt="US" className="me-2" style={{ width: '18px' }} />
-              English <i className="bi bi-chevron-up ms-2" style={{ fontSize: '12px' }}></i>
-            </button>
-            <ul className="dropdown-menu dropdown-menu-end shadow-sm">
-              <li><a className="dropdown-item small" href="#">English</a></li>
-              <li><a className="dropdown-item small" href="#">Spanish</a></li>
-            </ul>
+      {/* ── Main footer body ── */}
+      <div className="footer-container" style={{ padding: '44px 40px 40px' }}>
+        <div style={{ display: 'flex', gap: '0', flexWrap: 'wrap' }}>
+
+          {/* ── Brand column ── */}
+          <div style={{ flex: '0 0 260px', paddingRight: '40px', marginBottom: '24px' }}>
+
+            {/* Logo: blue bag icon + E-Shop text */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+              <div style={{
+            
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0,
+              }}>
+                {/* Shopping bag icon inline SVG — matches the screenshot */}
+                
+              </div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQzTqf4PP114GWttWIg40iuC5fec3-4dA11w&s"
+                   alt="Logo" style={{ width:'38px' }} className="me-2 rounded-1"/>
+              <span style={{ fontSize: '21px', fontWeight: 800, color: '#0d6efd', letterSpacing: '-0.4px' }}>
+                E-Shop
+              </span>
+            </div>
+
+            <p style={{ fontSize: '13px', color: '#8b96a5', lineHeight: '1.75', margin: '0 0 20px', maxWidth: '200px' }}>
+              Best information about the company goes here but now lorem ipsum is
+            </p>
+
+            {/* Social icons row — small grey circles exactly like the image */}
+            <div style={{ display: 'flex', gap: '8px' }}>
+              {socials.map((Icon, i) => (
+                <a key={i} href="#" style={{
+                  width: '32px', height: '32px', borderRadius: '50%',
+                  background: '#e8edf2', color: '#8b96a5',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  textDecoration: 'none', transition: 'all 0.2s ease', flexShrink: 0,
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.background='#0d6efd'; e.currentTarget.style.color='white'; e.currentTarget.style.transform='translateY(-2px)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.background='#e8edf2'; e.currentTarget.style.color='#8b96a5'; e.currentTarget.style.transform='translateY(0)'; }}
+                >
+                  <Icon size={13} />
+                </a>
+              ))}
+            </div>
           </div>
+
+          {/* ── Link columns ── */}
+          {Object.entries(footerLinks).map(([title, links]) => (
+            <div key={title} style={{ flex: '1 1 130px', minWidth: '120px', marginBottom: '24px' }}>
+              <h6 style={{ fontWeight: 700, fontSize: '15px', color: '#1c1c1e', margin: '0 0 18px' }}>
+                {title}
+              </h6>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {links.map(link => (
+                  <li key={link} style={{ marginBottom: '11px' }}>
+                    <a href="#" style={{ fontSize: '13px', color: '#8b96a5', textDecoration: 'none', transition: 'color 0.18s', display: 'block' }}
+                      onMouseEnter={e => e.currentTarget.style.color='#0d6efd'}
+                      onMouseLeave={e => e.currentTarget.style.color='#8b96a5'}>
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* ── Get app column ── */}
+          <div style={{ flex: '0 0 160px', marginBottom: '24px' }}>
+            <h6 style={{ fontWeight: 700, fontSize: '15px', color: '#1c1c1e', margin: '0 0 18px' }}>
+              Get app
+            </h6>
+            {/* App Store — black badge stacked on top */}
+            <a href="#" style={{ display: 'block', marginBottom: '10px', transition: 'opacity 0.2s, transform 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.opacity='0.85'; e.currentTarget.style.transform='translateY(-1px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.opacity='1'; e.currentTarget.style.transform='translateY(0)'; }}>
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                alt="App Store"
+                style={{ height: '38px', width: 'auto', display: 'block' }}
+              />
+            </a>
+            {/* Google Play — black badge below */}
+            <a href="#" style={{ display: 'block', transition: 'opacity 0.2s, transform 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.opacity='0.85'; e.currentTarget.style.transform='translateY(-1px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.opacity='1'; e.currentTarget.style.transform='translateY(0)'; }}>
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                alt="Google Play"
+                style={{ height: '38px', width: 'auto', display: 'block' }}
+              />
+            </a>
+          </div>
+
         </div>
       </div>
 
-      {/* --- ADDED THIS TO MAKE THE BOLD TEXT LOOK GOOD --- */}
+      {/* ── Bottom copyright bar ── */}
+      <div style={{ background: '#f5f7fa', borderTop: '1px solid #e8eaed' }}>
+        <div className="footer-container" style={{
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          padding: '14px 40px',
+        }}>
+          <span style={{ fontSize: '13px', color: '#8b96a5' }}>© 2023 Ecommerce.</span>
+          <button style={{
+            background: 'none', border: 'none', fontSize: '13px', color: '#1c1c1e',
+            fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px',
+            padding: '4px 8px', borderRadius: '6px', transition: 'background 0.15s',
+          }}
+            onMouseEnter={e => e.currentTarget.style.background='#e8edf2'}
+            onMouseLeave={e => e.currentTarget.style.background='none'}>
+            English <MdKeyboardArrowUp size={16} />
+          </button>
+        </div>
+      </div>
+
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
-        
-        .fw-bold {
-          font-family: 'Poppins', sans-serif !important;
-          letter-spacing: 0.3px;
+        .footer-container {
+          width: 100%;
+          max-width: 100%;
+          padding-left: 40px;
+          padding-right: 40px;
+          box-sizing: border-box;
+        }
+        .nl-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 32px;
+          padding: 36px 0;
+          flex-wrap: wrap;
+        }
+        .nl-text { flex: 1; min-width: 200px; }
+        .nl-form { flex: 0 0 420px; max-width: 100%; }
+        .nl-group {
+          display: flex;
+          align-items: center;
+          border: 1.5px solid #e0e6ef;
+          border-radius: 8px;
+          overflow: hidden;
+          background: white;
+          transition: border-color 0.2s;
+        }
+        .nl-group:focus-within { border-color: #0d6efd; }
+        .nl-icon { padding: 0 12px; background: white; display: flex; align-items: center; }
+        .nl-input {
+          flex: 1; border: none; outline: none; font-size: 14px;
+          padding: 11px 8px; background: white; color: #333;
+        }
+        .nl-btn {
+          background: #0d6efd; color: white; font-weight: 600; font-size: 14px;
+          padding: 11px 24px; border: none; cursor: pointer; white-space: nowrap;
+          transition: background 0.2s;
+        }
+        .nl-btn:hover { background: #0a58ca; }
+        @media (max-width: 767px) {
+          .nl-row { flex-direction: column; align-items: stretch; }
+          .nl-form { flex: 1 1 100%; }
+          .footer-container { padding-left: 20px !important; padding-right: 20px !important; }
         }
       `}</style>
     </footer>

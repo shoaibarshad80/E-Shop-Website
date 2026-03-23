@@ -1,95 +1,132 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MdShoppingCart, MdFavoriteBorder, MdFavorite } from 'react-icons/md';
+import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
+import { useCart, ALL_PRODUCTS } from '../context/CartContext';
+
+const getAssetPath = (f) => { try { return new URL(`../assets/${f}`, import.meta.url).href; } catch { return ''; } };
+
+const StarRating = ({ rating }) => {
+  const n = Math.min(5, Math.max(0, rating));
+  const full=Math.floor(n), half=n%1>=.5, empty=5-full-(half?1:0);
+  return (
+    <span className="d-inline-flex align-items-center" style={{ gap:'2px' }}>
+      {[...Array(full)].map((_,i) => <FaStar key={`f${i}`} size={11} color="#f5a623"/>)}
+      {half && <FaStarHalfAlt size={11} color="#f5a623"/>}
+      {[...Array(empty)].map((_,i) => <FaRegStar key={`e${i}`} size={11} color="#ddd"/>)}
+      <span style={{ fontSize:'11px', color:'#aaa', marginLeft:'2px' }}>{rating}</span>
+    </span>
+  );
+};
 
 const RecommendedItems = () => {
-  // Helper to resolve local asset paths
-  const getAssetPath = (fileName) => {
-    if (!fileName) return "";
-    // If it's already a full URL (like placeholder), return it as is
-    if (fileName.startsWith('http')) return fileName;
-    
-    try {
-      return new URL(`../assets/${fileName}`, import.meta.url).href;
-    } catch (e) {
-      console.error("Image not found:", fileName);
-      return ""; 
-    }
-  };
+  const [visibleCount, setVisibleCount] = useState(10);
+  const { addToCart, toggleWishlist, wishlist } = useCart();
 
-  const items = [
-    { id: 1, price: 10.30, title: "T-shirts with multiple colors, for men", img: "Bshirt.png" }, // Make sure this exists
-    { id: 2, price: 10.30, title: "Jeans shorts for men blue color", img: "KAcha.png" },
-    { id: 3, price: 12.50, title: "Brown winter coat medium size", img: "Coat.png" },
-    { id: 4, price: 34.00, title: "Jeans bag for travel for men", img: "Bbag.png" },
-    { id: 5, price: 99.00, title: "Leather wallet", img: "Diary.png" },
-    { id: 6, price: 9.99, title: "Canon camera black, 100x zoom", img: "camera.png" },
-    { id: 7, price: 8.99, title: "Headset for gaming with mic", img: "head phne.png" },
-    { id: 8, price: 10.30, title: "Smartwatch silver color modern", img: "Watch.png" },
-    { id: 9, price: 10.30, title: "Blue wallet for men leather metarfial", img: "Diary.png" },
-    { id: 10, price: 80.95, title: "Jeans bag for travel for men", img: "Bbag.png" },
-  ];
+  // Curated mix — pick varied items from different categories
+  const items = ALL_PRODUCTS.filter((_,i) => i % 2 === 0).slice(0, 18);
 
   return (
-    <div className="container-fluid px-0 mb-5 animate-fade-in-delayed">
-      <h4 className="fw-bold mb-5 text-dark" style={{ fontSize: '1.5rem', letterSpacing: '-0.5px' }}>
-        Recommended items
-      </h4>
-      
-      <div className="row g-4">
-        {items.map((item) => (
-          <div key={item.id} className="col-6 col-md-4 col-lg-3 col-xl-custom">
-            <div className="card h-100 item-card">
-              <div className="d-flex justify-content-center align-items-center p-3" style={{ height: '200px' }}>
-                <img 
-                  
-                  src={getAssetPath(item.img)} 
-                  className="img-fluid" 
-                  alt={item.title} 
-                  style={{ maxHeight: '150px', objectFit: 'contain' }} 
-                />
-              </div>
-              
-              <div className="card-body pt-0 pb-3 px-3">
-                <h6 className="fw-bold mb-1 text-dark">${item.price.toFixed(2)}</h6>
-                <p className="card-text text-muted mb-0" style={{ fontSize: '14px', lineHeight: '1.4', fontWeight: '400' }}>
-                  {item.title}
-                </p>
-              </div>
-            </div>
-          </div>
-        ))}
+    <div className="rec-section container-fluid px-0 mb-5">
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h4 className="fw-bold mb-0 text-dark" style={{ letterSpacing:'-0.3px' }}>Recommended Items</h4>
+          <p className="text-muted mb-0" style={{ fontSize:'13px' }}>Picked just for you based on popular choices</p>
+        </div>
+        <Link to="/listing" className="btn btn-outline-primary btn-sm fw-semibold px-4" style={{ borderRadius:'20px', fontSize:'13px' }}>
+          View All
+        </Link>
       </div>
 
+      <div className="row g-3">
+        {items.slice(0, visibleCount).map((item, idx) => {
+          const disc = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
+          return (
+            <div key={item.id} className="col-6 col-md-4 col-lg-3 col-xl-custom animate-card"
+                 style={{ animationDelay:`${idx * 0.05}s` }}>
+              <div className="rec-card h-100 rounded-4 bg-white d-flex flex-column position-relative overflow-hidden">
+
+                {/* Discount badge */}
+                {disc > 0 && (
+                  <span className="position-absolute top-0 start-0 m-2 badge fw-bold"
+                    style={{ background:'linear-gradient(135deg,#ff4757,#ff6b81)', fontSize:'11px', zIndex:2, borderRadius:'10px', padding:'5px 10px' }}>
+                    -{disc}%
+                  </span>
+                )}
+
+                {/* Wishlist */}
+                <button className="rec-wish position-absolute top-0 end-0 m-2"
+                  onClick={e => { e.preventDefault(); toggleWishlist(item.id); }}>
+                  {wishlist.includes(item.id)
+                    ? <MdFavorite size={16} color="#0d6efd"/>
+                    : <MdFavoriteBorder size={16} color="#ccc"/>}
+                </button>
+
+                {/* Image — click → detail page */}
+                <Link to={`/product/${item.id}`} className="text-decoration-none flex-shrink-0">
+                  <div className="rec-img-wrap">
+                    <img src={getAssetPath(item.img)} alt={item.name} className="rec-img"/>
+                  </div>
+                </Link>
+
+                {/* Info */}
+                <div className="p-3 d-flex flex-column flex-grow-1">
+                  <div className="mb-1"><StarRating rating={item.rating}/></div>
+                  <Link to={`/product/${item.id}`} className="text-decoration-none flex-grow-1">
+                    <p className="rec-name mb-2">{item.name}</p>
+                  </Link>
+                  <div className="d-flex align-items-baseline gap-2 mb-3">
+                    <span className="fw-bold text-dark" style={{ fontSize:'15px' }}>${item.price.toFixed(2)}</span>
+                    <del className="text-muted" style={{ fontSize:'11px' }}>${item.oldPrice.toFixed(2)}</del>
+                  </div>
+                  <button
+                    className="btn btn-primary btn-sm w-100 rec-cart-btn d-flex align-items-center justify-content-center gap-2 fw-semibold"
+                    style={{ fontSize:'12px', borderRadius:'10px', padding:'9px' }}
+                    onClick={() => addToCart(item, 1, item.sizes?.[0])}>
+                    <MdShoppingCart size={14}/> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {visibleCount < items.length && (
+        <div className="text-center mt-5">
+          <button
+            className="btn btn-outline-primary px-5 fw-bold show-more-btn"
+            style={{ borderRadius:'30px', fontSize:'14px', padding:'13px 48px' }}
+            onClick={() => setVisibleCount(items.length)}>
+            Show More Products
+          </button>
+        </div>
+      )}
+
       <style>{`
-        @media (min-width: 1200px) {
-          .col-xl-custom {
-            flex: 0 0 auto;
-            width: 20%;
-          }
-        }
+        @media (min-width:1200px) { .col-xl-custom { width:20%; flex:0 0 auto; } }
 
-        .item-card {
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-          cursor: pointer;
-          border-radius: 6px;
-          border: 1px solid #E0E0E0;
-          background-color: #fff;
-        }
+        .animate-card { animation:fadeUpCard 0.5s ease-out both; }
+        @keyframes fadeUpCard { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
 
-        .item-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-          border-color: #bbbbbb;
-        }
+        .rec-card { border:1.5px solid #f0f0f0; box-shadow:0 2px 8px rgba(0,0,0,0.05); transition:all 0.3s cubic-bezier(0.25,0.8,0.25,1); cursor:pointer; }
+        .rec-card:hover { transform:translateY(-7px); box-shadow:0 16px 36px rgba(0,0,0,0.13) !important; border-color:#0d6efd !important; }
 
-        .animate-fade-in-delayed {
-          animation: fadeInUp 0.8s ease-out 0.3s forwards;
-          opacity: 0;
-        }
+        .rec-img-wrap { height:172px; background:linear-gradient(145deg,#f8f9ff,#f0f2ff); border-radius:14px 14px 0 0; overflow:hidden; padding:12px; display:flex; align-items:center; justify-content:center; }
+        .rec-img { max-height:152px; max-width:100%; object-fit:contain; transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+        .rec-card:hover .rec-img { transform:scale(1.12); }
 
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(15px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
+        .rec-name { font-size:13px; color:#222; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; transition:color 0.2s; font-weight:500; }
+        .rec-card:hover .rec-name { color:#0d6efd; }
+
+        .rec-wish { background:white; border:1.5px solid #eee; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; transition:all 0.2s; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        .rec-wish:hover { transform:scale(1.2); border-color:#0d6efd; }
+
+        .rec-cart-btn { transition:all 0.2s ease !important; border:none; }
+        .rec-cart-btn:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(13,110,253,0.32); }
+
+        .show-more-btn { transition:all 0.25s ease; }
+        .show-more-btn:hover { background:#0d6efd; color:white; transform:translateY(-2px); box-shadow:0 8px 20px rgba(13,110,253,0.3); }
       `}</style>
     </div>
   );

@@ -1,43 +1,59 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { CartProvider } from "./context/CartContext";
 import Header from "./components/Header";
-import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import CategorySections from "./components/CategorySections";
 import DealsAndOffers from "./components/DealsAndOffers";
+import CategorySections from "./components/CategorySections";
+import SupplierForm from "./components/SupplierForm";
 import RecommendedItems from "./components/RecommendedItems";
 import ExtraServices from "./components/ExtraServices";
+import Footer from "./components/Footer";
+import ProductListingPage from "./components/ProductListingPage";
+import ProductDetailPage from "./components/ProductDetailPage";
+import CartPage from "./components/CartPage";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="d-flex flex-column min-vh-100 m-0 p-0 w-100" style={{ backgroundColor: '#f7f8fa' }}> 
-        <Header />
-        <main className="flex-grow-1">    
-          {/* 1. HERO SECTION */}
-          <div className="container mt-3 pt-3">
-            <Hero />
-          </div>
+      <CartProvider>
+        <div className="min-vh-100 d-flex flex-column" style={{ background:'#f7f8fa' }}>
 
-          {/* 2. DEALS AND OFFERS (The Timer Section) */}
-          <div className="container mt-5">
-             <DealsAndOffers />
-          </div>
-        
+          {/* Header is always shown */}
+          <Header />
 
-          {/* 3. CATEGORY SECTIONS (Home & Electronics) */}
-          <div className="container mt-4 mb-5">
-            <CategorySections />
+          {/* Page content */}
+          <main className="flex-grow-1">
+            <Routes>
 
-          </div>
-             <div className="container mt-5">
-              <RecommendedItems />
-          </div>
-           <div className="container mt-5 mb-5">
-              <ExtraServices />
-          </div>
-        </main>
-        <Footer />
-      </div>
+              {/* HOME */}
+              <Route path="/" element={
+                <div className="container-fluid px-4 px-md-5 py-4">
+                  <Hero />
+                  <DealsAndOffers />
+                  <CategorySections />
+                  <SupplierForm />
+                  <RecommendedItems />
+                  <ExtraServices />
+                </div>
+              } />
+
+              {/* PRODUCT LISTING */}
+              <Route path="/listing" element={<ProductListingPage />} />
+
+              {/* PRODUCT DETAIL */}
+              <Route path="/product/:id" element={<ProductDetailPage />} />
+
+              {/* CART */}
+              <Route path="/cart" element={<CartPage />} />
+
+            </Routes>
+          </main>
+
+          {/* Footer always shown, always full width */}
+          <Footer />
+
+        </div>
+      </CartProvider>
     </BrowserRouter>
   );
 }

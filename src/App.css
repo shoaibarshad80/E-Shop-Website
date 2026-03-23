@@ -4,7 +4,16 @@
   padding: 2rem;
   text-align: center;
 }
+body {
+  background: #f7f7f7;
+  font-family: 'Inter', sans-serif;
+}
 
+.card {
+  border-radius: 8px !important;
+  border: 1px solid #e5e5e5 !important;
+  box-shadow: none !important;
+}
 .logo {
   height: 6em;
   padding: 1.5em;
