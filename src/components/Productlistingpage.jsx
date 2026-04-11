@@ -5,7 +5,7 @@ import {
   MdKeyboardArrowDown, MdKeyboardArrowUp, MdShoppingCart, MdFlashOn
 } from 'react-icons/md';
 import { FaStar, FaStarHalfAlt, FaRegStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { useCart, ALL_PRODUCTS } from '../context/CartContext';
+import { useCart, ALL_PRODUCTS } from '../context/cartcontext';
 
 const getAssetPath = (f) => { try { return new URL(`../assets/${f}`, import.meta.url).href; } catch { return ''; } };
 

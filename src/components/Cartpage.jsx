@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MdDelete, MdShoppingCart, MdArrowBack, MdFlashOn } from 'react-icons/md';
 import { FaShieldAlt, FaTruck, FaUndo } from 'react-icons/fa';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/cartcontext';
 
 const getAssetPath = (f) => { try { return new URL(`../assets/${f}`, import.meta.url).href; } catch { return ''; } };
 
