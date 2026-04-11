@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { CartProvider } from "./context/cartcontext";
+import { CartProvider } from "./context/cart";
 
 import Header from "./components/header";
 import Hero from "./components/hero";

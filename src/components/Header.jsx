@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MdPerson, MdMessage, MdFavorite, MdShoppingCart, MdSearch, MdClose } from 'react-icons/md';
 import { BsList } from 'react-icons/bs';
-import { useCart } from '../context/cartcontext';
+import { useCart } from '../context/cart';
 
 const Header = () => {
   const { cartCount } = useCart();

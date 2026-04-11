@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaStar, FaStarHalfAlt, FaRegStar, FaShieldAlt, FaTruck, FaUndo, FaBox } from 'react-icons/fa';
 import { MdFavoriteBorder, MdFavorite, MdShoppingCart, MdFlashOn, MdVerified, MdShare, MdArrowBack, MdCheck } from 'react-icons/md';
-import { useCart, ALL_PRODUCTS } from '../context/cartcontext';
+import { useCart, ALL_PRODUCTS } from '../context/cart';
 
 const getAssetPath = (f) => { try { return new URL(`../assets/${f}`, import.meta.url).href; } catch { return ''; } };
 
