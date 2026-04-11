@@ -1,41 +1,47 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { CartProvider } from "./context/CartContext";
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import DealsAndOffers from "./components/DealsAndOffers";
-import CategorySections from "./components/CategorySections";
-import SupplierForm from "./components/SupplierForm";
-import RecommendedItems from "./components/RecommendedItems";
-import ExtraServices from "./components/ExtraServices";
-import Footer from "./components/Footer";
-import ProductListingPage from "./components/ProductListingPage";
-import ProductDetailPage from "./components/ProductDetailPage";
-import CartPage from "./components/CartPage";
+import { CartProvider } from "./context/cartcontext";
+
+import Header from "./components/header";
+import Hero from "./components/hero";
+import DealsAndOffers from "./components/dealsandoffers";
+import CategorySections from "./components/categorysections";
+import SupplierForm from "./components/supplierform";
+import RecommendedItems from "./components/recommendeditems";
+import ExtraServices from "./components/extraservices";
+import Footer from "./components/footer";
+
+import ProductListingPage from "./components/productlistingpage";
+import ProductDetailPage from "./components/productdetailpage";
+import CartPage from "./components/cartpage";
 
 function App() {
   return (
     <BrowserRouter>
       <CartProvider>
-        <div className="min-vh-100 d-flex flex-column" style={{ background:'#f7f8fa' }}>
-
+        <div
+          className="min-vh-100 d-flex flex-column"
+          style={{ background: "#f7f8fa" }}
+        >
           {/* Header is always shown */}
           <Header />
 
           {/* Page content */}
           <main className="flex-grow-1">
             <Routes>
-
               {/* HOME */}
-              <Route path="/" element={
-                <div className="container-fluid px-4 px-md-5 py-4">
-                  <Hero />
-                  <DealsAndOffers />
-                  <CategorySections />
-                  <SupplierForm />
-                  <RecommendedItems />
-                  <ExtraServices />
-                </div>
-              } />
+              <Route
+                path="/"
+                element={
+                  <div className="container-fluid px-4 px-md-5 py-4">
+                    <Hero />
+                    <DealsAndOffers />
+                    <CategorySections />
+                    <SupplierForm />
+                    <RecommendedItems />
+                    <ExtraServices />
+                  </div>
+                }
+              />
 
               {/* PRODUCT LISTING */}
               <Route path="/listing" element={<ProductListingPage />} />
@@ -45,13 +51,11 @@ function App() {
 
               {/* CART */}
               <Route path="/cart" element={<CartPage />} />
-
             </Routes>
           </main>
 
-          {/* Footer always shown, always full width */}
+          {/* Footer always shown */}
           <Footer />
-
         </div>
       </CartProvider>
     </BrowserRouter>
