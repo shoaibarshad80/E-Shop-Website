@@ -1,21 +1,34 @@
-<<<<<<< HEAD
-# React + Vite
+# E-Shop Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Desktop eCommerce front-end built with React and Bootstrap - a pixel-perfect implementation of a Figma design.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A desktop-oriented eCommerce frontend implementing a Figma design with React 19, Vite and Bootstrap 5. It includes Home, Product Listing and Product Details pages with basic interactivity: cart state via context, category sections, deals & offers, recommended items and a supplier form.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Home page with hero, category sections and deals & offers
+- Product listing page with recommended items
+- Product details page
+- Cart page backed by a React cart context
+- Supplier form and extra-services sections
+- Client-side routing with React Router
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# E-Shop-Website
-A desktop eCommerce frontend built with React and Bootstrap, implementing pixel-perfect UI from Figma design. Includes Home, Product Listing, and Product Details pages with basic interactivity.
->>>>>>> 859c814a863166fbd0a781a25cf24f7fa4476cc3
+- React 19 + Vite
+- Bootstrap 5, React Router 7
+- Framer Motion, Lucide icons
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # production build
+```
+
+## Author
+
+**Shoaib Arshad** - [GitHub](https://github.com/shoaibarshad80) - [Portfolio](https://shoaibarshad-seven.vercel.app)
