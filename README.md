@@ -1,5 +1,7 @@
 # E-Shop Website
 
+![Language](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=white) ![Platform](https://img.shields.io/badge/platform-Web-24292F?logo=project&logoColor=white) ![Stars](https://img.shields.io/github/stars/shoaibarshad80/E-Shop-Website?style=social) ![Last%20Commit](https://img.shields.io/github/last-commit/shoaibarshad80/E-Shop-Website/main?label=last%20commit)
+
 > Desktop eCommerce front-end built with React and Bootstrap - a pixel-perfect implementation of a Figma design.
 
 ## Overview
@@ -32,3 +34,9 @@ npm run build    # production build
 ## Author
 
 **Shoaib Arshad** - [GitHub](https://github.com/shoaibarshad80) - [Portfolio](https://shoaibarshad-seven.vercel.app)
+
+---
+
+⭐ **Found this project useful? Give it a star — it really helps!**
+
+Connect: [GitHub](https://github.com/shoaibarshad80) · [Portfolio](https://shoaibarshad-seven.vercel.app) · [LinkedIn](https://linkedin.com/in/shoaib-arshad-24200339b)
